@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.21.3
 
 LABEL maintainer="xhy@itzgr.com"
 
