@@ -22,7 +22,7 @@ RUN apk update && apk upgrade && \
     man-pages man-db \
     mysql-client redis \
     nmap netcat-openbsd nfs-utils \
-    openssh-client \
+    openssh-client openjdk17 \
     procps iperf3 \
     python3 py3-pip \
     rsync busybox-extras \
