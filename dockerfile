@@ -8,7 +8,8 @@ RUN \
     arm64)  MIRROR="https://gh.linuxsb.com/github.com/nodeseeker/tcping/releases/download/v1.8.0/tcping-linux-arm64.zip" ;; \
     *)      echo "unsupported architecture"; exit 1 ;; \
   esac && \
-  unzip tcping-linux-${TARGETARCH}.zip &&
+  wget "$MIRROR" -O tcping.zip && \
+  unzip tcping.zip && \
   mv tcping /usr/local/bin/
 
 RUN wget https://gh.linuxsb.com/github.com/schweikert/fping/releases/download/v5.5/fping-5.5.tar.gz && \
