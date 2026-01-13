@@ -2,6 +2,12 @@ FROM alpine:3.21.3
 LABEL maintainer="xhy@itzgr.com"
 ARG TARGETARCH
 
+# 使用阿里云镜像源
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
+
+# 安装编译工具
+RUN apk add --no-cache build-base wget unzip curl
+
 RUN \
   case "$TARGETARCH" in \
     amd64)  MIRROR="https://gh.linuxsb.com/github.com/nodeseeker/tcping/releases/download/v1.8.0/tcping-linux-amd64.zip" ;; \
@@ -17,9 +23,6 @@ RUN wget https://gh.linuxsb.com/github.com/schweikert/fping/releases/download/v5
     cd fping-5.5/ && \
     ./configure --prefix=/usr/local/fping && \
     make && make install
-
-# 使用阿里云镜像源
-RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 
 # 合并所有软件安装步骤（减少镜像层）
 RUN apk update && apk upgrade && \
