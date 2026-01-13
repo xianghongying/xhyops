@@ -1,4 +1,4 @@
-FROM alpine:3.21.3
+FROM docker.1ms.run/library/alpine:3.23.2
 LABEL maintainer="xhy@itzgr.com"
 ARG TARGETARCH
 
