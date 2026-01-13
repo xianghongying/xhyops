@@ -14,7 +14,7 @@ RUN \
 
 RUN wget https://gh.linuxsb.com/github.com/schweikert/fping/releases/download/v5.5/fping-5.5.tar.gz && \
     tar -zxvf fping-5.5.tar.gz && \
-    cd fping-5.4/ && \
+    cd fping-5.5/ && \
     ./configure --prefix=/usr/local/fping && \
     make && make install
 
