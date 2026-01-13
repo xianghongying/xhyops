@@ -1,8 +1,21 @@
 FROM alpine:3.21.3
-
 LABEL maintainer="xhy@itzgr.com"
+ARG TARGETARCH
 
-COPY cmd/fping cmd/tcping /usr/local/bin/
+RUN \
+  case "$TARGETARCH" in \
+    amd64)  MIRROR="https://gh.linuxsb.com/github.com/nodeseeker/tcping/releases/download/v1.8.0/tcping-linux-amd64.zip" ;; \
+    arm64)  MIRROR="https://gh.linuxsb.com/github.com/nodeseeker/tcping/releases/download/v1.8.0/tcping-linux-arm64.zip" ;; \
+    *)      echo "unsupported architecture"; exit 1 ;; \
+  esac && \
+  unzip tcping-linux-${TARGETARCH}.zip &&
+  mv tcping /usr/local/bin/
+
+RUN wget https://gh.linuxsb.com/github.com/schweikert/fping/releases/download/v5.5/fping-5.5.tar.gz && \
+    tar -zxvf fping-5.5.tar.gz && \
+    cd fping-5.4/ && \
+    ./configure --prefix=/usr/local/fping && \
+    make && make install
 
 # 使用阿里云镜像源
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
@@ -11,25 +24,64 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 RUN apk update && apk upgrade && \
     apk add --no-cache \
     bash bash-doc bash-completion \
-    ca-certificates \
+    bind-tools bind-tools \
     build-base \
-    curl wget git \
-    bind-tools bind-tools dos2unix \
-    ethtool htop iftop iotop \
-    iproute2 net-tools iputils \
-    jq yq \
-    lsof lvm2 \
-    man-pages man-db \
-    mysql-client redis \
-    nmap netcat-openbsd nfs-utils \
-    openssh-client openjdk17 \
-    procps iperf3 \
+    busybox-extras \
+    ca-certificates \
+    curl \
+    dos2unix \
+    ethtool \
+    file \
+    git \
+    helm \
+    htop \
+    httpie \
+    iftop \
+    iotop \
+    iproute2 \
+    iputils \
+    jq \
+    kubectl \
+    logrotate \
+    lsof \
+    lvm2 \
+    man-db man-pages \
+    mongodb-tools \
+    mtr \
+    mysql-client \
+    net-tools \
+    netcat-openbsd \
+    nfs-utils \
+    ngrep \
+    nmap \
+    openssh-client \
+    openssl \
+    perf \
+    postgresql-client \
+    procps \
+    pv \
     python3 py3-pip \
-    rsync busybox-extras \
-    strace sysstat \
-    tar tzdata unzip zip \
-    tcpdump traceroute \
-    vim tree && \
+    redis \
+    rsync \
+    screen \
+    shadow \
+    socat \
+    strace \
+    sudo \
+    syslog-ng \
+    sysstat \
+    tar \
+    tcpdump \
+    tmux \
+    traceroute \
+    tree \
+    tzdata \
+    unzip \
+    vim \
+    wget \
+    yq \
+    zip \
+    && \
     # 时区配置（更简洁的方式）
     ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
     echo "Asia/Shanghai" > /etc/timezone && \
@@ -51,4 +103,3 @@ RUN apk update && apk upgrade && \
 
 # 推荐运行命令（保持容器活跃）
 CMD [ "/bin/bash" ]
-

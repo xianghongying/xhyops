@@ -4,22 +4,44 @@
 个人运维工具项目，用于快速构建一个排查、运维、日常使用的镜像工具。  
 
 ## 使用说明
-### 构架镜像
-+ clone 仓库  
+### clone 仓库
 
 ```shell
-git clone https://gitee.com/imxhy/xhyops.git
+git clone git@codeup.aliyun.com:69664a712c8e7672d38ccb67/xhyops.git
 ```
 
-+ docker images 构建  
-直接使用如下命令即可：
+### 镜像构建
+*   创建并启用支持缓存的新构建器
+```shell
+docker buildx create \
+  --name multiarch-builder \
+  --driver docker-container \
+  --driver-opt "image=moby/buildkit:latest" \
+  --driver-opt "env.BUILDKITD_FLAGS=--oci-worker-no-process-sandbox" \
+  --use \
+  --bootstrap
+```
 
+*   检查 builder 状态
+```shell
+docker buildx ls
+```
+
+*   执行构建命令（使用新构建器）
 ```shell
 cd xhyops
-docker build -t xhyops:v1 .
+
+docker buildx build \
+  --platform linux/amd64,linux/arm64 \
+  --cache-from=type=local,src=/root/.buildx-cache \
+  --cache-to=type=local,dest=/root/.buildx-cache,mode=max \
+  -t registry.cn-hangzhou.aliyuncs.com/xhyimages/xhyops-mini:v1.0.0 \
+  --push .
 ```
 
-+ 运行容器  
+<font color=red style="background: #FFF8DC">**提示**：切换为 dockerfileall 可构建全量的运维镜像。</font> 
+
+### 运行容器  
 
 根据实际情况运行容器：
 
