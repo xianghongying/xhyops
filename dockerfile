@@ -49,7 +49,6 @@ RUN apk update && apk upgrade && \
     logrotate \
     lsof \
     lvm2 \
-    man-db man-pages \
     mongodb-tools \
     mtr \
     mysql-client \
