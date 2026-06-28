@@ -7,7 +7,7 @@
 ### clone 仓库
 
 ```shell
-git clone git@codeup.aliyun.com:69664a712c8e7672d38ccb67/xhyops.git
+git clone https://github.com/xianghongying/xhyops.git
 ```
 
 ### 镜像构建
@@ -35,18 +35,18 @@ docker buildx build \
   --platform linux/amd64,linux/arm64 \
   --cache-from=type=local,src=/root/.buildx-cache \
   --cache-to=type=local,dest=/root/.buildx-cache,mode=max \
-  -t registry.cn-hangzhou.aliyuncs.com/xhyimages/xhyops-mini:v1.0.0 \
+  -t registry.cn-hangzhou.aliyuncs.com/xhyimages/xhyops-mini:v2.0.3 \
   --push .
 ```
 
-<font color=red style="background: #FFF8DC">**提示**：切换为 dockerfileall 可构建全量的运维镜像。</font> 
+<font color=red style="background: #FFF8DC">**提示**：切换为 Dockerfile.all 可构建全量的运维镜像。</font> 
 
 ### 运行容器  
 
 根据实际情况运行容器：
 
 ```shell
-docker run --rm -ti xhyops:v1 bash
+docker run --rm -ti xhyops-mini:v2.0.3 bash
 ```
 
 <font color=red>提示：若需要新增命令，可直接修改dockerfile，再次构建即可。
