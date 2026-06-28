@@ -53,6 +53,7 @@ RUN apk update && apk upgrade && \
  bash bash-completion \
  bat \
  bind-tools \
+ build-base \
  busybox-extras \
  ca-certificates \
  curl \
@@ -76,15 +77,18 @@ RUN apk update && apk upgrade && \
  mysql-client \
  net-tools \
  netcat-openbsd \
+ ngrep \
  nmap \
  openssh-client \
  openssl \
  postgresql-client \
  procps \
+ pv \
  python3 py3-pip \
  redis \
  rsync \
  screen \
+ shadow \
  socat \
  sysstat \
  tar \

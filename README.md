@@ -35,7 +35,7 @@ docker buildx build \
   --platform linux/amd64,linux/arm64 \
   --cache-from=type=local,src=/root/.buildx-cache \
   --cache-to=type=local,dest=/root/.buildx-cache,mode=max \
-  -t registry.cn-hangzhou.aliyuncs.com/xhyimages/xhyops-mini:v2.0.3 \
+  -t registry.cn-hangzhou.aliyuncs.com/xhyimages/xhyops-mini:v2.3.0 \
   --push .
 ```
 
@@ -46,7 +46,7 @@ docker buildx build \
 根据实际情况运行容器：
 
 ```shell
-docker run --rm -ti xhyops-mini:v2.0.3 bash
+docker run --rm -ti registry.cn-hangzhou.aliyuncs.com/xhyimages/xhyops-mini:v2.3.0 bash
 ```
 
 <font color=red>提示：若需要新增命令，可直接修改dockerfile，再次构建即可。
